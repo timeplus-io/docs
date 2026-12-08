@@ -326,6 +326,22 @@ Minimum delay in seconds before repeating a merge with delete TTL.
 
 **Default**: `14400`
 
+#### `primary_key_lazy_load`
+
+Loads the primary-key index into memory on first use, instead of loading it when the stream is initialized. This can save a significant amount of memory when there are many streams or parts with large primary keys; the trade-off is that the first query that uses the primary index after startup pays the cost of reading the index from disk.
+
+**Default**: `1` (lazy loading enabled)
+
+#### `primary_key_cache_max_bytes`
+
+Soft limit, in bytes, on the memory held by lazily loaded on-disk primary-key indexes, per physical storage. When the limit is exceeded, the least recently used indexes that are not in use by a running query are unloaded in batches and transparently reloaded the next time they are needed. Setting it to `0` means no limit.
+
+The limit is applied when the stream's physical storage is created, so specify it in `CREATE STREAM`. On streams using the default `Engine=Stream`, `ALTER STREAM ... MODIFY SETTING primary_key_cache_max_bytes` is rejected; recreate the stream to use a different value.
+
+The memory currently used by primary-key indexes can be monitored via the `primary_key_bytes_in_memory` column of the `system.parts` table.
+
+**Default**: `0` (unlimited)
+
 ## Enable Zero-Replication WAL
 
 You can store WAL (NativeLog) data in S3-compatible cloud storage. To enable this, configure a disk and then create an append stream using that disk.
