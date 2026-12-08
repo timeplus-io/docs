@@ -41,7 +41,9 @@ SETTINGS
     flush_threshold_count=<batch_flush_rows>,
     flush_threshold_ms=<batch_flush_timeout>,
     flush_threshold_bytes=<batch_flush_size>,
-    merge_with_ttl_timeout=<timeout_in_seconds>
+    merge_with_ttl_timeout=<timeout_in_seconds>,
+    primary_key_lazy_load=[0|1],
+    primary_key_cache_max_bytes=<cache_max_bytes>
 COMMENT '<stream-comment>';
 ```
 
