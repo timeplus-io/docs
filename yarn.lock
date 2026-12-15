@@ -31,19 +31,19 @@
     "@algolia/autocomplete-shared" "1.19.2"
 
 "@algolia/autocomplete-core@^1.19.2":
-  version "1.19.13"
-  resolved "https://registry.yarnpkg.com/@algolia/autocomplete-core/-/autocomplete-core-1.19.13.tgz#196f3de03ae0d95f95508addc9810636daa12cf8"
-  integrity sha512-+ffTzm54Is9KuPEZd1R2FRwwpN6UBKjnBnhlCq0MV7ihjXVQ68q5WLR+LUSWC6Xa9wxr7OCo9FolzCMLD+Cv9w==
+  version "1.19.15"
+  resolved "https://registry.yarnpkg.com/@algolia/autocomplete-core/-/autocomplete-core-1.19.15.tgz#80df01cc76c6a14281b9c11023ac52c9bc767f16"
+  integrity sha512-OekobU2oD2PyDR3vPg6rquRERAKnI0F6h+SFkx8jFe6qywZdZc1VI19ZLDT4u3VHKWhwfgZGim22JbgjXu2cSQ==
   dependencies:
-    "@algolia/autocomplete-plugin-algolia-insights" "1.19.13"
-    "@algolia/autocomplete-shared" "1.19.13"
+    "@algolia/autocomplete-plugin-algolia-insights" "1.19.15"
+    "@algolia/autocomplete-shared" "1.19.15"
 
-"@algolia/autocomplete-plugin-algolia-insights@1.19.13":
-  version "1.19.13"
-  resolved "https://registry.yarnpkg.com/@algolia/autocomplete-plugin-algolia-insights/-/autocomplete-plugin-algolia-insights-1.19.13.tgz#82eba6a5864c4ff96eae737c4793183cdfc411d0"
-  integrity sha512-4mWWJf73QfJyz5tE7OlfpvQYGjGPaM3UnEoJfoXCnjDkJIhIQDTVQ0GzXpA1MhURKD7m2RwvTI+c/OaK18QEYA==
+"@algolia/autocomplete-plugin-algolia-insights@1.19.15":
+  version "1.19.15"
+  resolved "https://registry.yarnpkg.com/@algolia/autocomplete-plugin-algolia-insights/-/autocomplete-plugin-algolia-insights-1.19.15.tgz#0f33f55b0c667dd7b8414189502748f6447cecbb"
+  integrity sha512-boxp4RvQw3FEzl360XB9PZcRDWusaqwfpNySErkkJ52MUUb2eIX8BN6D5tkXKYgC2/xIgV+VcZtz6KVSpuiC5g==
   dependencies:
-    "@algolia/autocomplete-shared" "1.19.13"
+    "@algolia/autocomplete-shared" "1.19.15"
 
 "@algolia/autocomplete-plugin-algolia-insights@1.19.2":
   version "1.19.2"
@@ -52,10 +52,10 @@
   dependencies:
     "@algolia/autocomplete-shared" "1.19.2"
 
-"@algolia/autocomplete-shared@1.19.13":
-  version "1.19.13"
-  resolved "https://registry.yarnpkg.com/@algolia/autocomplete-shared/-/autocomplete-shared-1.19.13.tgz#d65a25a2343ff5294751bedfe7794bdbc3757348"
-  integrity sha512-jF0MIh44PNP6r0GVplhM/tQCZuGIFTND+cTBuxXJ1fhdTIT1PGejSZiaw0Qse7+zE2aLWRixupC/xaHKmS2eqA==
+"@algolia/autocomplete-shared@1.19.15":
+  version "1.19.15"
+  resolved "https://registry.yarnpkg.com/@algolia/autocomplete-shared/-/autocomplete-shared-1.19.15.tgz#e51dbd538579df47d4ea84b252952ac457f8c827"
+  integrity sha512-+Oe/eshqd1egiArbYdLWWmYHnc6n7YVsD7ZPEcCDuz6XCNypnqf4EKxVyjfIvXzO7t4m3I4TXG3+xX2kz2pdvg==
 
 "@algolia/autocomplete-shared@1.19.2":
   version "1.19.2"
