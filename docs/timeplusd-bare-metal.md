@@ -1,6 +1,6 @@
 # Install timeplusd on Ubuntu bare metal
 
-Install the `timeplusd` Linux x86-64 binary as a system service, configure the license, and start the server.
+Install the `timeplusd` Linux x86-64 binary into standard system paths, configure the license, and start the server under the `proton` account.
 
 | Attribute | Details |
 | :--- | :--- |
@@ -18,7 +18,7 @@ It does not cover cluster deployment, firewall configuration, TLS setup, externa
 
 Most users should install the full Timeplus Enterprise package as described in [Deploy on Bare Metal](/bare-metal-install). That package runs `timeplusd` together with the web console, the application server and the connector service from the unpacked folder, and you manage the license with the web console or the [`timeplus license`](/cli-license) command.
 
-Use the `timeplusd`-only path in this guide when you need only the SQL engine and want it installed as a system service, with its binary in `/usr/bin`, its configuration in `/etc/timeplusd-server` and its data in `/var/lib/timeplusd`. Without the application server there is no web console or `timeplus license` command, so you activate the license with the configuration file or the REST API.
+Use the `timeplusd`-only path in this guide when you need only the SQL engine and want it installed into standard system paths and run under the `proton` account, with its binary in `/usr/bin`, its configuration in `/etc/timeplusd-server` and its data in `/var/lib/timeplusd`. Without the application server there is no web console or `timeplus license` command, so you activate the license with the configuration file or the REST API.
 
 ## Prerequisites
 
@@ -189,7 +189,11 @@ After saving the configuration (Option A), or before activating the license thro
 sudo timeplusd start
 ```
 
-The server runs under the `proton` service account and uses `/etc/timeplusd-server/config.yaml` as its configuration file. A successful start reports `Server started`.
+The server runs in the background under the `proton` service account and uses `/etc/timeplusd-server/config.yaml` as its configuration file. A successful start reports `Server started`.
+
+:::note
+The installer does not register a systemd (or other init) service. The server does not start automatically after a reboot; start it again with `sudo timeplusd start`. Use `sudo timeplusd restart` to restart a running server.
+:::
 
 ## Connect with the client
 
