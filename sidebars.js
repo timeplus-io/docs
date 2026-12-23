@@ -970,6 +970,7 @@ const sidebars = {
           label: "Timeplus Enterprise Self-hosted",
           items: [
             "bare-metal-install",
+            "timeplusd-bare-metal",
             {
               type: "doc",
               id: "k8s-helm",
