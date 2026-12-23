@@ -7,6 +7,7 @@ Install the `timeplusd` Linux x86-64 binary into standard system paths, configur
 | **Platform** | Ubuntu Server 22.04 or later (64-bit x86) |
 | **Deployment** | Bare-metal server, single node |
 | **Audience** | System administrators and platform operators |
+| **Tested with** | `timeplusd` v3.4.1 on Ubuntu 22.04, with both license methods |
 
 ## Purpose and scope
 
@@ -213,7 +214,7 @@ Before handing the system over for application use, confirm the following:
 * **(Option B)** The REST API license activation call succeeded and the payload file has been removed.
 * `sudo timeplusd start` reported `Server started`.
 * `timeplusd-client` starts and an authorized user can log in.
-* The license validation REST API reports that validation passed.
+* The license validation REST API reports `Pass` for each check, or you understand and accept any `Warn` result (see below).
 
 To check license validation, call the REST API on port `3218`. `curl` prompts for the password of the `default` user:
 
@@ -221,7 +222,56 @@ To check license validation, call the REST API on port `3218`. `curl` prompts fo
 curl localhost:3218/proton/v1/licenses/validation -u default
 ```
 
-The response is a JSON object with the time of the last validation (`validated_at`) and a `validations` array with one entry per check, each with a status and a message. Which checks appear depends on the entitlements in your license. When the checks pass, the server reports messages such as:
+The response contains a `data` array with the most recent validation: the time it ran (`validated_at`) and a `validations` array with one entry per check. Which checks appear depends on the entitlements in your license. For example, a response from `timeplusd` v3.4.1 looks like this (the `request_id` value is shortened here):
+
+```json
+{
+  "data": [
+    {
+      "validated_at": "2026-12-23T09:05:44.012Z",
+      "validations": [
+        {
+          "type": "ExpireValidator",
+          "value": "2027-01-31T00:00:00.000Z",
+          "status": "Pass",
+          "actual": "2026-12-23T09:05:44.012Z",
+          "message": "Expiry validation passed."
+        },
+        {
+          "type": "VersionValidator",
+          "value": "3",
+          "status": "Pass",
+          "actual": "3",
+          "message": "Version validation passed, license limitation is 3, current version is 3."
+        },
+        {
+          "type": "CPUValidator",
+          "value": "16",
+          "status": "Warn",
+          "actual": "24",
+          "message": "Total CPU cores exceeded allowed number."
+        },
+        {
+          "type": "UsageValidator",
+          "value": "500.00",
+          "status": "Pass",
+          "actual": "21.99",
+          "message": "Usage validation passed, license limitation is 500.00 GB, actual usage is 21.99 GB"
+        }
+      ]
+    }
+  ],
+  "request_id": "<request-id>"
+}
+```
+
+In each check, `value` is the limit from the license and `actual` is what the server measured. The `status` is one of:
+
+* `Pass`: the check passed.
+* `Warn`: the server logs `License violation: <message>` in its log and keeps running; nothing is blocked. In the example above, the host has 24 CPU cores but the license allows 16, so the CPU check returns `Warn`. Contact Timeplus if you need a license for more cores.
+* `Block`: the server logs `Block data ingestion due to license violation: <message>`, rejects inserts into streams outside the `system` database, and rejects reads from external streams. For example, the expiry check returns `Warn` during the last 30 days before the license expires, and `Block` once it has expired.
+
+When the checks pass, the server reports messages such as:
 
 * `License ID is valid.`
 * `Expiry validation passed.`
