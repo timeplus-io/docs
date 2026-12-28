@@ -49,8 +49,12 @@ Component versions:
 Compared to the [2.8.21](#2_8_21) release:
 * timeplusd 2.8.49 -> 2.8.53
   * Bugfixes  
-    *   Fixed streaming queries and materialized views pinning outdated parts, which prevented cleanup.
-        Impact: Disk usage grew continuously because old parts were never deleted until the query or view restarted. — #12374
+    *   Fixed a materialized-view recovery storm after a restart on memory-pressured nodes.
+        Impact: Rebuilding all materialized-view pipelines at once could cause repeated `MEMORY_LIMIT_EXCEEDED` failures and keep the node pinned at its memory limit. Materialized-view builds are now deferred to backoff recovery when node RSS is at or above `mv_execution_memory_usage_to_server_limit_ratio` (default `0.9`) of the server memory limit; `_tp_pause_all_materialized_views` (default `false`) can also force all materialized views to attach paused for controlled recovery. — #12219
+    *   Fixed inaccurate memory accounting in hybrid hash tables.
+        Impact: In-memory mapped values and RocksDB spill batches could be charged to the wrong query or thread, causing `max_memory_usage` and server-level memory limits to be evaluated against incorrect usage. — #10675
+    *   Fixed materialized views repeatedly auto-recovering from the same memory-limit failure without checkpoint progress.
+        Impact: A view could retry forever, pin the node at its memory limit, and take co-located materialized views down with it. After three consecutive no-progress `MEMORY_LIMIT_EXCEEDED` failures attributable to the view, timeplusd now parks it in `Error` status. The new `recovery_max_retries_without_progress` setting controls the limit (`0` disables it), and a fresh lifecycle such as `SYSTEM RECOVER MATERIALIZED VIEW` resets the counter. — #12619
 
 ### 2.8.21 (Public GA) {#2_8_21}
 Released on 10-21-2026. Installation options:
