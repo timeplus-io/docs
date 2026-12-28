@@ -57,6 +57,8 @@ Compared to the [2.8.21](#2_8_21) release:
         Impact: A view could retry forever, pin the node at its memory limit, and take co-located materialized views down with it. After three consecutive no-progress `MEMORY_LIMIT_EXCEEDED` failures attributable to the view, timeplusd now parks it in `Error` status. The new `recovery_max_retries_without_progress` setting controls the limit (`0` disables it), and a fresh lifecycle such as `SYSTEM RECOVER MATERIALIZED VIEW` resets the counter. — #12619
     *   Added throttled memory-usage diagnostics for hybrid aggregation.
         Impact: Operators can inspect hot and approximate key counts, recent keys, disk usage, and RocksDB memory usage for hybrid aggregation hash tables; diagnostics are logged at INFO at most every 30 seconds. — #10670
+#### Known issues {#known_issue_2_8_22}
+Same as 3.3.4.
 
 ### 2.8.21 (Public GA) {#2_8_21}
 Released on 10-21-2026. Installation options:
