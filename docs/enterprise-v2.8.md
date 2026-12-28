@@ -32,6 +32,37 @@ Key highlights of this release:
 ## Releases
 We recommend using stable releases for production deployment. Engineering builds are available for testing and evaluation purposes.
 
+### 2.8.22 (Public GA) {#2_8_22}
+Released on 12-28-2026. Installation options:
+* For Linux or Mac users: `curl https://install.timeplus.com/2.8 | sh` [Downloads](/release-downloads#2_8_22)
+* For Kubernetes users: helm install timeplus/timeplus-enterprise --version v7.0.45 ..
+* For Docker users (not recommended for production): `docker run -p 8000:8000 docker.timeplus.com/timeplus/timeplus-enterprise:2.8.22`
+
+Component versions:
+* timeplusd 2.8.53
+* timeplus_web 2.8.19
+* timeplus_appserver 2.8.13
+* timeplus_connector 2.8.1
+* timeplus cli 2.8.0
+  
+#### Changelog {#changelog_2_8_22}
+Compared to the [2.8.21](#2_8_21) release:
+* timeplusd 2.8.49 -> 2.8.53
+  * Bugfixes&Improvements  
+    *   Fixed a materialized-view recovery storm after a restart on memory-pressured nodes.
+        Impact: Rebuilding all materialized-view pipelines at once could cause repeated `MEMORY_LIMIT_EXCEEDED` failures and keep the node pinned at its memory limit. Materialized-view builds are now deferred to backoff recovery when node RSS is at or above `mv_execution_memory_usage_to_server_limit_ratio` (default `0.9`) of the server memory limit; `_tp_pause_all_materialized_views` (default `false`) can also force all materialized views to attach paused for controlled recovery. — #12219
+    *   Fixed inaccurate memory accounting in hybrid hash tables.
+        Impact: In-memory mapped values and RocksDB spill batches could be charged to the wrong query or thread, causing `max_memory_usage` and server-level memory limits to be evaluated against incorrect usage. — #10675
+    *   Fixed materialized views repeatedly auto-recovering from the same memory-limit failure without checkpoint progress.
+        Impact: A view could retry forever, pin the node at its memory limit, and take co-located materialized views down with it. After three consecutive no-progress `MEMORY_LIMIT_EXCEEDED` failures attributable to the view, timeplusd now parks it in `Error` status. The new `recovery_max_retries_without_progress` setting controls the limit (`0` disables it), and a fresh lifecycle such as `SYSTEM RECOVER MATERIALIZED VIEW` resets the counter. — #12619
+    *   Added throttled memory-usage diagnostics for hybrid aggregation.
+        Impact: Operators can inspect hot and approximate key counts, recent keys, disk usage, and RocksDB memory usage for hybrid aggregation hash tables; diagnostics are logged at INFO at most every 30 seconds. — #10670
+#### Known issues {#known_issue_2_8_22}
+1. A `timeplusd` node can report `Raft recv queue is full` and background commit pool exhaustion, with related mutable-stream consumer errors including `std::out_of_range` and `SEQUENCE_COMPACTED_AWAY`. No workaround is documented (#11288).
+2. There is no warning period or grace period before license expiration, so plan to renew before the license expires (#11213).
+3. Historical queries on a large mutable stream can be much slower when a large `IN` list causes the query plan to use a broader scan instead of the primary-key range scan. Keep `IN` lists short and filter on leading primary-key columns where possible (#10059).
+4. Sending a historical Raft snapshot can crash a `timeplusd` follower with a segmentation fault in `HistoricalSnapshotReader::nextBatch()`; logs may first report `Can't accept the snapshot transmission delegation request ... because 'Not implemented'`. No workaround is documented (#9658).
+
 ### 2.8.21 (Public GA) {#2_8_21}
 Released on 10-21-2026. Installation options:
 * For Linux or Mac users: `curl https://install.timeplus.com/2.8 | sh` [Downloads](/release-downloads#2_8_21)
