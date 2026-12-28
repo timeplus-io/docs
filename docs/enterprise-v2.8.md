@@ -58,10 +58,6 @@ Compared to the [2.8.21](#2_8_21) release:
     *   Added throttled memory-usage diagnostics for hybrid aggregation.
         Impact: Operators can inspect hot and approximate key counts, recent keys, disk usage, and RocksDB memory usage for hybrid aggregation hash tables; diagnostics are logged at INFO at most every 30 seconds. — #10670
 #### Known issues {#known_issue_2_8_22}
-Same as 3.3.4.
-
-The following issues are also open in the 2.8 issue tracker:
-
 1. A `timeplusd` node can report `Raft recv queue is full` and background commit pool exhaustion, with related mutable-stream consumer errors including `std::out_of_range` and `SEQUENCE_COMPACTED_AWAY`. No workaround is documented (#11288).
 2. There is no warning period or grace period before license expiration, so plan to renew before the license expires (#11213).
 3. Historical queries on a large mutable stream can be much slower when a large `IN` list causes the query plan to use a broader scan instead of the primary-key range scan. Keep `IN` lists short and filter on leading primary-key columns where possible (#10059).
